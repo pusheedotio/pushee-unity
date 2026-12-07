@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Resolved by the External Dependency Manager for Unity (EDM4U): Assets > External Dependency Manager >
+  Android Resolver > Resolve. Pushee does not bundle Firebase; this only declares the dependency.
+  The version matches the Pushee Flutter SDK; a newer one from your other Firebase packages wins.
+-->
+<dependencies>
+  <androidPackages>
+    <androidPackage spec="com.google.firebase:firebase-messaging:26.0.1">
+      <repositories>
+        <repository>https://maven.google.com</repository>
+      </repositories>
+    </androidPackage>
+  </androidPackages>
+</dependencies>

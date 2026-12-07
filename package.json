@@ -1,0 +1,30 @@
+{
+  "name": "com.pushee.sdk",
+  "version": "1.1.0",
+  "displayName": "Pushee",
+  "description": "Push notifications for Unity games and apps through Pushee: device registration, user identity with identity verification, tags, custom events, delivery and tap events, consent mode and an offline queue, on iOS (APNs) and Android (FCM).",
+  "unity": "2021.3",
+  "documentationUrl": "https://pushee.io/docs/quickstart-unity",
+  "changelogUrl": "https://github.com/pusheedotio/pushee-unity/blob/main/CHANGELOG.md",
+  "licensesUrl": "https://github.com/pusheedotio/pushee-unity/blob/main/LICENSE",
+  "license": "MIT",
+  "keywords": [
+    "pushee",
+    "push",
+    "notifications",
+    "apns",
+    "fcm"
+  ],
+  "author": {
+    "name": "Pixel & Process UG (haftungsbeschränkt)",
+    "email": "info@pixelandprocess.de",
+    "url": "https://pushee.io"
+  },
+  "samples": [
+    {
+      "displayName": "Basic",
+      "description": "A MonoBehaviour that initializes Pushee, asks for permission, identifies the user, sets tags, tracks events and handles taps.",
+      "path": "Samples~/Basic"
+    }
+  ]
+}
