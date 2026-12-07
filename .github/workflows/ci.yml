@@ -1,0 +1,69 @@
+name: CI
+
+# The Unity Editor needs a licence even in CI (game-ci requires UNITY_LICENSE for every build), so
+# this workflow tests what runs without UnityEngine: the shared C# core (Runtime/Core) and the
+# native bridge parsing (Runtime/Bridge) with xUnit on .NET, compiled with C# 8 as Unity 2021.3 does.
+# It also checks that every asset has its committed .meta file (Unity ignores assets without one
+# in a package installed from git).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Git ref to test (the release workflow passes the tag)
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ inputs.ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Core and bridge tests (.NET)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+      - name: Test
+        run: dotnet test "Tests~/Pushee.Unity.Tests" --configuration Release
+
+  package:
+    name: Package checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: package.json
+        run: |
+          node -e '
+            const p = require("./package.json");
+            for (const k of ["name", "version", "displayName", "unity"]) if (!p[k]) throw new Error("package.json: " + k + " missing");
+            if (!/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(p.version)) throw new Error("version is not semver");
+          '
+      - name: Every asset has its .meta file
+        run: |
+          node "Tools~/generate-meta.mjs"
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::Assets without a committed .meta file (run node Tools~/generate-meta.mjs and commit):"
+            git status --porcelain
+            exit 1
+          fi

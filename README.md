@@ -1,5 +1,7 @@
 # Pushee (Unity)
 
+[![CI](https://github.com/pusheedotio/pushee-unity/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pusheedotio/pushee-unity/actions/workflows/ci.yml)
+
 Push notifications for Unity games and apps through [Pushee](https://pushee.io): device registration, user identity (with identity verification), tags, custom events, delivery and tap events, privacy consent mode and an offline queue, on iOS (APNs) and Android (FCM).
 
 - **C# core** (`Runtime/Core`, shared with the .NET MAUI SDK): all HTTP to the Pushee API, the device secret, the offline queue and the retry rules of the Pushee device API. Plain C#, no UnityEngine, unit-tested with xUnit.
