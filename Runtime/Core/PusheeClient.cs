@@ -18,9 +18,8 @@ namespace Pushee
     /// listeners and the identity hash provider are called on that strand (a background thread):
     /// marshal to your UI thread yourself.
     /// </summary>
-    public sealed class PusheeClient : IDisposable
+    public sealed partial class PusheeClient : IDisposable
     {
-        public const string SdkVersion = "1.1.0";
         private const string ApiHost = "https://pushee.io";
 
         /// <summary>Contract retry rules: after a 402 wait at least one hour before registering this device again.</summary>

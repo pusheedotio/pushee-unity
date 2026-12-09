@@ -42,7 +42,7 @@ jobs:
           echo "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$' || { echo "::error::$TAG is not a version tag"; exit 1; }
           expect() { [ "$2" = "$version" ] || { echo "::error::Tag $TAG, but $1 says '$2'"; exit 1; }; }
           expect package.json "$(node -p "require('./package.json').version")"
-          expect Runtime/Core/PusheeClient.cs "$(sed -nE 's/.*public const string SdkVersion = "([^"]+)".*/\1/p' Runtime/Core/PusheeClient.cs | head -n 1)"
+          expect Runtime/Core/SdkVersion.cs "$(sed -nE 's/.*public const string SdkVersion = "([^"]+)".*/\1/p' Runtime/Core/SdkVersion.cs | head -n 1)"
           top="$(sed -nE 's/^## \[?([0-9]+\.[0-9]+\.[0-9]+[^] ]*)\]?.*/\1/p' CHANGELOG.md | head -n 1)"
           expect "the top CHANGELOG.md entry" "$top"
           awk '/^## /{n++; if (n == 2) exit; next} n == 1' CHANGELOG.md > "$RUNNER_TEMP/notes.md"

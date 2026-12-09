@@ -8,7 +8,7 @@ namespace Pushee.Unity.Tests
 {
     /// <summary>
     /// Runtime/Core is a verbatim copy of sdks/maui/src/Pushee.Core (a Unity package cannot reference
-    /// files outside itself). Inside the monorepo this fails when the copy is stale; refresh it with
+    /// files outside itself), except SdkVersion.cs: each package reports its own sdk_version. Inside the monorepo this fails when the copy is stale; refresh it with
     /// sdks/unity/Tools~/sync-core.sh. In a mirrored repository without sdks/maui it checks nothing.
     /// </summary>
     public class CoreCopyInSyncTests
@@ -46,6 +46,7 @@ namespace Pushee.Unity.Tests
             return Directory.GetFiles(root, "*.cs", SearchOption.AllDirectories)
                 .Select(path => Path.GetRelativePath(root, path).Replace('\\', '/'))
                 .Where(path => !path.StartsWith("obj/", StringComparison.Ordinal) && !path.StartsWith("bin/", StringComparison.Ordinal))
+                .Where(path => path != "SdkVersion.cs")
                 .OrderBy(path => path, StringComparer.Ordinal)
                 .ToArray();
         }
