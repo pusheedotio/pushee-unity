@@ -798,6 +798,24 @@ namespace Pushee
                 // ignore
             }
 
+            // The platform failed to hand out a token at launch (Firebase gives up after a hard failure and
+            // never calls onNewToken): ask again, otherwise the device stays unregistered until a cold start.
+            if (_token == null && _booted && _credentials != null)
+            {
+                try
+                {
+                    string? token = await _platform.GetPushTokenAsync();
+                    if (!string.IsNullOrEmpty(token))
+                    {
+                        HandleToken(token!);
+                    }
+                }
+                catch (Exception)
+                {
+                    _log.Debug("The push token is still not available.");
+                }
+            }
+
             // Back in the foreground is a good moment to retry, except while a 429's Retry-After runs.
             if (_retryTimer != null && NowMs >= _retryNotBefore)
             {

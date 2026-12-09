@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.1.1
 
 - Android: when the app has no launcher activity, the notification tap intent is limited to the app's own package instead of being an implicit intent.
+- When fetching the push token fails at launch, the SDK asks for it again the next time the app comes to the foreground.
 
 ## 1.1.0
 

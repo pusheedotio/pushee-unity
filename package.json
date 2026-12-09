@@ -1,6 +1,6 @@
 {
   "name": "com.pushee.sdk",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "displayName": "Pushee",
   "description": "Push notifications for Unity games and apps through Pushee: device registration, user identity with identity verification, tags, custom events, delivery and tap events, consent mode and an offline queue, on iOS (APNs) and Android (FCM).",
   "unity": "2021.3",
