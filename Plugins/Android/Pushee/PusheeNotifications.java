@@ -163,7 +163,8 @@ final class PusheeNotifications {
     /** Opens the app's launcher activity with the push data, the title, the body and the action id. */
     private static PendingIntent tapIntent(Context context, Map<String, String> data, String title, String body, String actionId, int requestCode) {
         Intent intent = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
-        if (intent == null) intent = new Intent();
+        // No launcher activity: stay explicit (our own package), never an implicit intent another app could receive.
+        if (intent == null) intent = new Intent().setPackage(context.getPackageName());
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         intent.putExtra(PusheeUnityBridge.EXTRA_TAP, true);
         intent.putExtra(PusheeUnityBridge.EXTRA_PAYLOAD, new JSONObject(data).toString());

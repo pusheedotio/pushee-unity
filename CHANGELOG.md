@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Android: when the app has no launcher activity, the notification tap intent is limited to the app's own package instead of being an implicit intent.
+
 ## 1.1.0
 
 - Launch URL: a tap on the notification itself (not an action button) opens `pushee.url` / `pushee_url` with `Application.OpenURL`: http(s) in the browser or the app's universal / app link handler, other schemes as deep links. Unsafe URLs (`javascript:`, `data:`, `file:`, `vbscript:`, `content:`, malformed, http(s) with credentials) are refused and logged without the URL. The `clicked` event is reported as before.
