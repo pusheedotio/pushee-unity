@@ -4,6 +4,6 @@ namespace Pushee
     // each package reports its own version as `sdk_version`.
     public sealed partial class PusheeClient
     {
-        public const string SdkVersion = "1.1.1";
+        public const string SdkVersion = "1.1.2";
     }
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- Tests run on Microsoft.NET.Test.Sdk 18.13, xunit 2.9.3 and xunit.runner.visualstudio 4.0. No change to the package.
+
 ## 1.1.1
 
 - Android: when the app has no launcher activity, the notification tap intent is limited to the app's own package instead of being an implicit intent.
