@@ -32,7 +32,7 @@ openupm add com.pushee.sdk
 or Window, Package Manager, **+**, *Add package from git URL*:
 
 ```
-https://github.com/pusheedotio/pushee-unity.git#v1.1.0
+https://github.com/pusheedotio/pushee-unity.git#v1.2.0
 ```
 
 or add it to `Packages/manifest.json`:
@@ -40,7 +40,7 @@ or add it to `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.pushee.sdk": "https://github.com/pusheedotio/pushee-unity.git#v1.1.0"
+    "com.pushee.sdk": "https://github.com/pusheedotio/pushee-unity.git#v1.2.0"
   }
 }
 ```

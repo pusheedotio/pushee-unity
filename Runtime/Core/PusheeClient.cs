@@ -1399,6 +1399,25 @@ namespace Pushee
                             }
                         }
 
+                        // Contract: values that do not fit a declared attribute type are left out, not a 422.
+                        if (map != null && map.TryGetValue("rejected_tags", out object? rejectedValue) && rejectedValue is IList<object?> rejectedList)
+                        {
+                            var rejected = new List<string>();
+                            foreach (object? rejectedItem in rejectedList)
+                            {
+                                if (rejectedItem is string rejectedKey && rejectedKey.Length > 0)
+                                {
+                                    rejected.Add(rejectedKey);
+                                }
+                            }
+
+                            if (rejected.Count > 0)
+                            {
+                                rejected.Sort(StringComparer.Ordinal);
+                                _log.Warn("Tags left out because their value does not fit the type declared for them in the project: " + string.Join(", ", rejected) + ".");
+                            }
+                        }
+
                         tags.Completion.TrySetResult(result);
                         break;
                     }

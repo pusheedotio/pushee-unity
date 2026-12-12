@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- Tags: when the project declared a type for a tag key and a value does not fit it, the server leaves that tag out and applies the others. The SDK now logs the left-out keys (never the values) at warning level; setting tags still completes with the device's tag set and does not fail.
+
 ## 1.1.2
 
 - Tests run on Microsoft.NET.Test.Sdk 18.13, xunit 2.9.3 and xunit.runner.visualstudio 4.0. No change to the package.
